@@ -12,7 +12,7 @@ export function Header({ links }: { links: string[][] }) {
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
+        if (open && e.key === "Escape") {
           set(false);
           button.current?.focus();
         }

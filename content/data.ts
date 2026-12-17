@@ -28,7 +28,10 @@ export const affiliations = [
   "Virginia Society of Certified Public Accountants",
   "National Association of Black Accountants",
 ];
-export const credentials = [
+export const credentials: {
+  name: string;
+  status: "Completed" | "In progress";
+}[] = [
   {
     name: "IRS Volunteer Income Tax Assistance certification",
     status: "Completed",
@@ -80,6 +83,7 @@ export type Project = {
   summary: string;
   stack: string;
   image?: string;
+  demo?: string;
   alt?: string;
   color: string;
   sections: Record<string, string>;
@@ -199,4 +203,29 @@ for (const items of [projects, articles, initiatives]) {
         throw Error("Invalid published record " + item.slug);
       seen.add(item.slug);
     }
+}
+
+for (const role of visible(roles)) {
+  if (
+    Object.values(role).some(
+      (value) => typeof value === "string" && !value.trim(),
+    )
+  )
+    throw Error("Incomplete published role");
+}
+for (const project of visible(projects)) {
+  if (project.image && !project.alt?.trim())
+    throw Error("Missing screenshot description for " + project.slug);
+}
+for (const article of visible(articles)) {
+  if (
+    !Number.isInteger(article.minutes) ||
+    article.minutes < 1 ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(article.date) ||
+    !Number.isFinite(Date.parse(article.date)) ||
+    article.references.some(
+      (ref) => !ref.title.trim() || new URL(ref.url).protocol !== "https:",
+    )
+  )
+    throw Error("Invalid article metadata for " + article.slug);
 }

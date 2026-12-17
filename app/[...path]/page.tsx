@@ -84,6 +84,11 @@ export default async function Page({ params }: Props) {
           <>
             <small>{p.stack}</small>
             <div className="actions">
+              {p.demo && (
+                <a className="btn plain" href={p.demo}>
+                  Live demo ↗
+                </a>
+              )}
               <a className="btn" href={repository(p)}>
                 GitHub repository ↗
               </a>

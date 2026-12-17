@@ -494,3 +494,19 @@ article p {
     content: attr(href);
   }
 }
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 25vw;
+  }
+  .hero .tag {
+    letter-spacing: 0.08em;
+  }
+  .actions .btn {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+}
