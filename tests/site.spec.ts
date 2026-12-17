@@ -85,7 +85,8 @@ for (const width of [375, 390, 768, 1024, 1440, 1920])
       if (
         process.env.CAPTURE &&
         ((width === 1440 &&
-          ["", "projects", "about", "projects/ledgerlab"].includes(path)) ||
+          (["", "projects", "about"].includes(path) ||
+            path.startsWith("projects/"))) ||
           (width === 390 && !path))
       ) {
         const file = width === 390 ? "mobile" : path.split("/").pop() || "home";
@@ -101,4 +102,39 @@ for (const width of [375, 390, 768, 1024, 1440, 1920])
       }
     }
     expect(errors).toEqual([]);
+  });
+
+for (const width of [390, 1440])
+  test("study navigation and enlargement " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/projects/ledgerlab");
+    await page.getByLabel("Switch light or dark theme").click();
+    for (const p of visible(projects)) {
+      await expect(page.locator("h1")).toHaveText(p.name);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      const open = page.getByRole("button", { name: /Enlarge/ });
+      if (p.image) {
+        await open.focus();
+        await page.keyboard.press("Enter");
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toBeVisible();
+        await expect(dialog.getByRole("link")).toHaveAttribute("href", p.image);
+        await page.keyboard.press("Escape");
+        await expect(open).toBeFocused();
+        await open.click();
+        await dialog.getByRole("button").click();
+        await expect(dialog).toBeHidden();
+      } else await expect(open).toHaveCount(0);
+      if (process.env.CAPTURE && width === 390 && p.slug === "auditlens") {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({
+          path: "docs/study-mobile.png",
+          fullPage: true,
+        });
+      }
+      await page.getByRole("link", { name: /^Next →/ }).click();
+    }
+    await expect(page.locator("h1")).toHaveText("LedgerLab");
+    await page.getByRole("link", { name: /Previous/ }).click();
+    await expect(page.locator("h1")).toHaveText("ComplaintIQ");
   });

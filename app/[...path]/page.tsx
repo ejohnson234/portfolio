@@ -1,3 +1,4 @@
+import { Study } from "../../components/study";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -76,7 +77,22 @@ export default async function Page({ params }: Props) {
           : profile.name;
   return (
     <>
-      <div className="intro">
+      <div className={p ? "intro studyHero" : "intro"}>
+        {p && (
+          <aside style={{ borderColor: p.color }}>
+            <small>
+              {p.status === "Concept" ? "Proposed scope" : "Core features"}
+            </small>
+            <ol>
+              {p.features.map((feature, i) => (
+                <li key={feature}>
+                  <i>0{i + 1}</i>
+                  {feature}
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
         <div className="tag">{label}</div>
         <h1>{name}</h1>
         <p className="lead">{description}</p>
@@ -110,42 +126,12 @@ export default async function Page({ params }: Props) {
         )}
         {key === "contact" && <Social />}
       </div>
-      {key === "projects" && <Cards />}
-      {p && (
-        <>
-          {p.image && (
-            <a
-              className="caseimage"
-              style={{ background: p.color }}
-              href={p.image}
-            >
-              <Image
-                className="mx-auto w-full max-w-5xl"
-                src={p.image}
-                width={1440}
-                height={
-                  p.slug === "auditlens"
-                    ? 1281
-                    : p.slug === "complaintiq"
-                      ? 1278
-                      : 1140
-                }
-                alt={p.alt!}
-                sizes="(max-width:1024px) 95vw,1024px"
-              />
-            </a>
-          )}
-          <div className="story">
-            {Object.entries(p.sections).map(([title, body]) => (
-              <div key={title}>
-                <h2>{title}</h2>
-                <p>{body}</p>
-              </div>
-            ))}
-            <a href={repository(p)}>Review the source on GitHub ↗</a>
-          </div>
-        </>
+      {key === "projects" && (
+        <div className="directory">
+          <Cards />
+        </div>
       )}
+      {p && <Study project={p} />}
       {key === "about" && (
         <section>
           {profile.portrait && (
@@ -159,19 +145,9 @@ export default async function Page({ params }: Props) {
           <h2>
             Following the <i>numbers</i>
           </h2>
-          <p>
-            A balanced ledger answers one question. I want to know whether
-            someone else can trace a number to its source and explain why it
-            belongs there. That question guides how I approach financial
-            reporting, audit and software testing.
-          </p>
-          <p>
-            Taxation brings that same question closer to home. The difference
-            between what someone earned and what reaches their bank account
-            connects payroll systems, public policy and financial literacy. I’m
-            exploring that connection through tax technology and community
-            education.
-          </p>
+          {profile.biography.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </section>
       )}
       {["resume", "about"].includes(key) && <Education />}

@@ -9,6 +9,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/efemena-johnson-a2b01b22a/",
   email: "",
   pdf: "",
+  biography: [
+    "A balanced ledger answers one question. I want to know whether someone else can trace a number to its source and explain why it belongs there. That question guides how I approach financial reporting, audit and software testing.",
+    "Taxation brings that same question closer to home. The difference between what someone earned and what reaches their bank account connects payroll systems, public policy and financial literacy. I’m exploring that connection through tax technology and community education.",
+  ],
+  honours: [] as string[],
   portrait: "",
   cumulative: "",
   deansList: "",
@@ -83,22 +88,41 @@ export type Project = {
   summary: string;
   stack: string;
   image?: string;
+  imageHeight?: number;
   demo?: string;
   alt?: string;
   color: string;
+  revision: string;
+  objective: string;
+  features: string[];
+  caption?: string;
+  flow: [string, string][];
   sections: Record<string, string>;
   published: boolean;
 };
 export const projects: Project[] = [
   {
     slug: "ledgerlab",
+    features: ["Double-entry posting", "Bank reconciliation", "Period close"],
+    revision: "a083ad119957288cfdd5a8c52f82a9a99ea21e02",
+    objective:
+      "Trace a sale through posting, settlement and reconciliation so a reviewer can explain the closing balance.",
+    flow: [
+      ["React", "Enter an invoice"],
+      ["FastAPI", "Check the period and balance"],
+      ["PostgreSQL", "Store journal lines"],
+      ["Reporting API", "Aggregate posted activity"],
+    ],
+    caption:
+      "The demo ledger shows $20,302 on each side. The entries below connect those totals to individual postings.",
     name: "LedgerLab",
     domain: "Accounting systems",
     status: "Implemented",
     published: true,
     stack: "React · TypeScript · FastAPI · PostgreSQL",
+    imageHeight: 1140,
     image: "/ledgerlab.png",
-    alt: "LedgerLab dashboard with equal debits and credits and supporting journal lines",
+    alt: "LedgerLab dashboard with equal debits and credits and recent posted entries",
     color: "#b8c9ba",
     summary:
       "A double-entry accounting platform that traces small business transactions from invoice to financial statements.",
@@ -107,7 +131,7 @@ export const projects: Project[] = [
         "An invoice, a payment and a bank deposit can all describe the same sale. Recording each as revenue would overstate income. LedgerLab connects operational records to a common general ledger.",
       "From invoice to close":
         "The chart of accounts gives journal lines their classifications. Posting checks for balanced debits and credits and an open period. Customer invoices and vendor bills feed receivables and payables. Bank reconciliation connects cash activity to statement lines. Reports carry posted activity into financial statements and cash flow analysis.",
-      "Architecture & controls":
+      "Posting controls":
         "A React client submits requests to a FastAPI service backed by PostgreSQL. Organisation membership limits access. The API checks posting dates against close controls and records an audit history.",
       Validation:
         "The documented 42-test suite covers invalid entries, duplicate requests, concurrent writes, reconciliation and fiscal close. The sample dashboard shows a balanced ledger. That equality alone cannot detect a posting to the wrong account.",
@@ -117,11 +141,28 @@ export const projects: Project[] = [
   },
   {
     slug: "auditlens",
+    features: [
+      "Import control totals",
+      "Rule-based scoring",
+      "Excel workpapers",
+    ],
+    revision: "0e0c0314053663762a80b71b85370e98a451b60e",
+    objective:
+      "Give each selection a reproducible score and preserve the evidence behind a reviewer’s decision.",
+    flow: [
+      ["Import", "Reconcile source totals"],
+      ["Python", "Score peer deviations"],
+      ["SQLAlchemy", "Persist versioned results"],
+      ["React", "Inspect rule evidence"],
+    ],
+    caption:
+      "Of 50,000 synthetic entries, 1,020 reach high priority. Several rules can flag the same entry.",
     name: "AuditLens",
     domain: "Audit analytics",
     status: "Synthetic evaluation",
     published: true,
     stack: "React · FastAPI · SQLAlchemy · Recharts",
+    imageHeight: 1281,
     image: "/auditlens.png",
     alt: "AuditLens engagement overview with journal activity and risk indicators",
     color: "#becbd6",
@@ -142,6 +183,20 @@ export const projects: Project[] = [
   },
   {
     slug: "taxbridge",
+    features: [
+      "Book-to-tax reconciliation",
+      "Depreciation schedules",
+      "Tax workpapers",
+    ],
+    revision: "01855a2600c214d48cd2ff59d8527fedca6a3da0",
+    objective:
+      "Show how differences between book and tax depreciation affect taxable income and document the adjustment.",
+    flow: [
+      ["Book income", "Start with reported earnings"],
+      ["Schedules", "Compare depreciation"],
+      ["Adjustments", "Explain the difference"],
+      ["Workpaper", "Reconcile taxable income"],
+    ],
     name: "TaxBridge",
     domain: "Tax technology",
     status: "Concept",
@@ -158,16 +213,33 @@ export const projects: Project[] = [
       "Evidence & limitations":
         "The main branch contains a project description only. Architecture, implementation, screenshots, validation and results remain unverified. This concept is educational and offers no individual tax advice or filing service.",
       "Next step":
-        "Define a fictional asset and reconcile an example by hand before implementing or testing a calculation.",
+        "For a first validation exercise, define a fictional asset and reconcile an example by hand before implementing or testing a calculation.",
     },
   },
   {
     slug: "complaintiq",
+    features: [
+      "Snapshot validation",
+      "Product and issue trends",
+      "Forecast comparison",
+    ],
+    revision: "a147d358101c80ae30b0e17d6ee34a57c37eea55",
+    objective:
+      "Separate shifts in complaint mix from changes in total volume, then test how reliably past demand predicts the next quarter.",
+    flow: [
+      ["Python", "Validate and deduplicate"],
+      ["PostgreSQL", "Retain snapshots"],
+      ["FastAPI", "Serve monthly aggregates"],
+      ["React", "Compare trends and products"],
+    ],
+    caption:
+      "September’s 607 synthetic complaints represent a rise of 93 from August. The product mix gives that change context.",
     name: "ComplaintIQ",
     domain: "Consumer financial analytics",
     status: "Synthetic evaluation",
     published: true,
     stack: "React · TypeScript · FastAPI · PostgreSQL",
+    imageHeight: 1278,
     image: "/complaintiq.png",
     alt: "ComplaintIQ overview with synthetic complaint volumes, monthly trends and issue breakdowns",
     color: "#c6c5d6",
@@ -177,11 +249,11 @@ export const projects: Project[] = [
       "Planning for demand":
         "A change in complaint volume can reflect a product issue, seasonal demand or a change in classification. Service teams need to see the mix behind the total.",
       "From records to trends":
-        "A Python pipeline validates CSV records, removes duplicates and reconciles counts before activating a PostgreSQL snapshot. FastAPI serves monthly trends and issue breakdowns to a React dashboard. The synthetic fixture retained 19,531 of 19,534 rows.",
+        "A Python pipeline validates CSV records, removes duplicates and reconciles counts before activating a PostgreSQL snapshot. FastAPI serves monthly trends and issue breakdowns to a React dashboard. The synthetic fixture retained 19,531 of 19,534 rows. The exclusions were an invalid record, a duplicate and an out-of-scope mortgage.",
       "Forecasting method":
         "Two three-month forecasts repeat either the latest observation or the matching months a year earlier. Tests check mapping, rollback and separation of holdout data.",
       Evaluation:
-        "The latest-value forecast had lower validation error. On the six holdout errors the seasonal forecast had lower mean absolute error at 50.67 complaints, but consistently underestimated demand.",
+        "The latest-value forecast had lower validation error. On the six holdout errors the seasonal forecast had lower mean absolute error at 50.67 complaints versus 68.17 for the latest value, but consistently underestimated demand.",
       "Limits & next steps":
         "These simulated patterns cannot measure risk at a real institution. A future evaluation could compare historical releases of public complaint data to account for publication delays.",
     },
@@ -214,7 +286,10 @@ for (const role of visible(roles)) {
     throw Error("Incomplete published role");
 }
 for (const project of visible(projects)) {
-  if (project.image && !project.alt?.trim())
+  if (
+    project.image &&
+    (!project.imageHeight || !project.alt?.trim() || !project.caption?.trim())
+  )
     throw Error("Missing screenshot description for " + project.slug);
 }
 for (const article of visible(articles)) {
