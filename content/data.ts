@@ -4,7 +4,7 @@ export const profile = {
   school: "Old Dominion University",
   degree: "Bachelor of Science in Business Administration, Accounting",
   graduation: "December 2027",
-  semester: "Fall 2026 semester GPA 4.0",
+  semester: "",
   github: "https://github.com/ejohnson234",
   linkedin: "https://www.linkedin.com/in/efemena-johnson-a2b01b22a/",
   email: "",
@@ -19,20 +19,20 @@ export const profile = {
   deansList: "",
 };
 export const skills = {
-  "Accounting & finance":
-    "Financial and managerial accounting, double-entry bookkeeping, reporting, taxation and accounting information systems",
-  "Programming & data":
-    "Python, SQL, statistical analysis, data analysis and database systems",
+  "Accounting & financial systems":
+    "Double-entry bookkeeping, general ledgers, financial reporting, bank reconciliation and book-to-tax reconciliation",
+  "Data & analytical methods":
+    "Transaction validation, explainable anomaly detection, risk scoring, statistical analysis, forecasting and visualisation",
+  Technology:
+    "Python, SQL, PostgreSQL, FastAPI, React, TypeScript, Git, GitHub and automated testing",
   "Business technology":
-    "Microsoft Excel, Power BI, financial dashboards, data visualisation and accounting software",
-  "Software development":
-    "Git, GitHub, API integration, full-stack development, software testing and technical documentation",
+    "Microsoft Excel, Power BI, accounting software, financial dashboards and workpaper automation",
 };
-export const affiliations = [
-  "American Institute of Certified Public Accountants",
-  "Virginia Society of Certified Public Accountants",
-  "National Association of Black Accountants",
-];
+export const affiliations: {
+  organisation: string;
+  classification: string;
+  published: boolean;
+}[] = [];
 export const credentials: {
   name: string;
   status: "Completed" | "In progress";
@@ -93,6 +93,9 @@ export type Project = {
   alt?: string;
   color: string;
   revision: string;
+  verified: string;
+  milestone: string;
+  reconciliation?: [string, number][];
   objective: string;
   features: string[];
   caption?: string;
@@ -103,6 +106,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ledgerlab",
+    verified: "2026-12-17",
+    milestone: "Posting through close",
     features: ["Double-entry posting", "Bank reconciliation", "Period close"],
     revision: "a083ad119957288cfdd5a8c52f82a9a99ea21e02",
     objective:
@@ -141,6 +146,8 @@ export const projects: Project[] = [
   },
   {
     slug: "auditlens",
+    verified: "2026-12-17",
+    milestone: "Journal testing foundation",
     features: [
       "Import control totals",
       "Rule-based scoring",
@@ -183,41 +190,63 @@ export const projects: Project[] = [
   },
   {
     slug: "taxbridge",
-    features: [
-      "Book-to-tax reconciliation",
-      "Depreciation schedules",
-      "Tax workpapers",
-    ],
-    revision: "01855a2600c214d48cd2ff59d8527fedca6a3da0",
-    objective:
-      "Show how differences between book and tax depreciation affect taxable income and document the adjustment.",
-    flow: [
-      ["Book income", "Start with reported earnings"],
-      ["Schedules", "Compare depreciation"],
-      ["Adjustments", "Explain the difference"],
-      ["Workpaper", "Reconcile taxable income"],
-    ],
     name: "TaxBridge",
     domain: "Tax technology",
-    status: "Concept",
+    status: "Implemented",
     published: true,
-    stack: "Stack undecided",
+    revision: "714cf5855377d6261cf3c37002cb2c24a9c51467",
+    verified: "2026-12-17",
+    milestone: "US-C-2025.1",
+    stack: "Python · FastAPI · PostgreSQL · React · TypeScript · openpyxl",
     color: "#d7c8ab",
+    image: "/taxbridge.png",
+    imageHeight: 1000,
+    alt: "TaxBridge corporate review for the synthetic Harbor Ridge Supply Inc. engagement",
+    caption: "Harbor Ridge Supply Inc. · Synthetic 2025 corporate calculation",
     summary:
-      "A proposed corporate tax workflow for reconciling book income with taxable income.",
+      "A corporate tax calculation and compliance engine that turns ledger balances into federal C corporation calculations and reproducible Excel workpapers.",
+    features: [
+      "Schedule M-1 reconciliation",
+      "Independent Form 1120 calculation",
+      "Depreciation elections",
+    ],
+    objective:
+      "Trace an asset election from the general ledger to regular federal income tax, then reproduce the result from a saved revision.",
+    flow: [
+      ["React", "Review a CSV or XLSX trial balance and confirm facts."],
+      ["FastAPI", "Validate ledger totals, eligibility and asset elections."],
+      ["Python", "Compare Schedule M-1 with a separate Form 1120 calculation."],
+      ["PostgreSQL", "Save a versioned calculation for Excel export."],
+    ],
+    reconciliation: [
+      ["Book earnings", 365000],
+      ["Permanent", 95000],
+      ["Temporary", -211600],
+      ["Taxable income", 248400],
+    ],
     sections: {
       "The problem":
-        "Accounting income and taxable income can differ when expenses follow different recognition rules. A preparer needs to explain each adjustment to a reviewer.",
-      "Proposed scope":
-        "The project outline connects book-to-tax reconciliation, adjustments, depreciation schedules and automated workpapers. One possible teaching example would follow a single asset through two depreciation schedules.",
-      "Evidence & limitations":
-        "The main branch contains a project description only. Architecture, implementation, screenshots, validation and results remain unverified. This concept is educational and offers no individual tax advice or filing service.",
-      "Next step":
-        "For a first validation exercise, define a fictional asset and reconcile an example by hand before implementing or testing a calculation.",
+        "An asset can lose value at different rates for financial reporting and tax. How can a reviewer trace that difference when a single election changes the deduction?",
+      "Permanent differences":
+        "The federal provision adds $80,000. Meals, entertainment and a fine add $20,000. Removing $5,000 of exempt interest leaves a $95,000 increase.",
+      "Temporary differences":
+        "Tax depreciation exceeds the $110,000 book charge by $211,600. A reserve and accrual add $40,000, offset by a $40,000 prepaid insurance deduction.",
+      "Two paths to income":
+        "Schedule M-1 line 10 agrees with Form 1120 line 28 before special deductions. The second calculation subtracts $1,461,600 of deductions from $1,710,000 of income. Variance is $0. Both paths rely on the same facts.",
+      "Research & controls":
+        "The US-C-2025.1 rules link adjustments to ledger rows, statutory sources and supporting assumptions. Filing status, asset dates, class and election checks restrict the calculation to supported cases. Schedule M-3 cases stop for review.",
+      "Excel workpapers":
+        "The synthetic export contains 21 worksheets. Follow the asset from D-100 through Form 4562 to the return calculation in F-120. F-130 records regular tax. The workbook preserves calculated values, source references and revision history.",
+      Validation:
+        "85 backend tests passed on the reviewed revision. Checks cover invalid imports, eligibility boundaries, reconciliation, saved election changes and workbook cells compared with the original calculation.",
+      "Limits & next steps":
+        "This independent project covers a narrow 2025 domestic C corporation scenario. It cannot verify taxpayer evidence, prepare a complete return or file electronically. It excludes multistate and international tax, credits, CAMT and BEAT. It is neither an IRS-approved filing system nor a commercial preparation service or substitute for professional tax advice. Prior assets, carryforwards and reviewer sign-off remain future work.",
     },
   },
   {
     slug: "complaintiq",
+    verified: "2026-12-17",
+    milestone: "Complaint analytics",
     features: [
       "Snapshot validation",
       "Product and issue trends",
