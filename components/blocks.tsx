@@ -19,13 +19,7 @@ export function Preview({ p }: { p: Project }) {
         <Image
           src={p.image}
           width={1440}
-          height={
-            p.slug === "auditlens"
-              ? 1281
-              : p.slug === "complaintiq"
-                ? 1278
-                : 1140
-          }
+          height={p.imageHeight}
           sizes="(max-width:760px) 90vw, 44vw"
           alt={p.alt!}
         />
@@ -96,6 +90,7 @@ export function Education() {
           profile.semester,
           profile.cumulative,
           profile.deansList,
+          ...profile.honours,
         ]
           .filter(Boolean)
           .join(" · "),

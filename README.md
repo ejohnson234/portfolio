@@ -14,6 +14,10 @@ A professional portfolio for an Old Dominion University accounting student. Four
 | --- | --- | --- |
 | ![Projects](docs/projects.png) | ![Accounting case study](docs/ledgerlab.png) | ![Academic and professional profile](docs/about.png) |
 
+[AuditLens](docs/auditlens.png) · [TaxBridge](docs/taxbridge.png) · [ComplaintIQ](docs/complaintiq.png) · [Mobile AuditLens in dark mode](docs/study-mobile.png)
+
+Each study opens with the business question and a feature summary. Follow the numbered data flow, compare the results with the limitations and use the reviewed source link to inspect the exact implementation. Select an application figure to inspect the original resolution, scroll within the viewer and press Escape to return. Previous and next links cycle through published projects.
+
 These images come from Playwright against the production build. The monogram and fine-line SVG engraving accompany locally hosted Instrument Serif and Manrope. The site respects reduced motion, supports keyboard navigation and remembers the reader’s selected theme. The résumé has a print stylesheet. Contact links go directly to LinkedIn and GitHub.
 
 ## Local development
@@ -31,8 +35,8 @@ Open http://localhost:3000 locally. For Codex Cloud, select the authenticated HT
 
 - Next.js App Router statically generates the homepage and public routes. The catch-all page builds its route list from [content/pages.ts](content/pages.ts). Unknown paths return 404. Shared components in [components](components) render typed data with Tailwind CSS, CSS variables, Lucide icons and Motion.
 - Edit [content/data.ts](content/data.ts) for profile details, education, skills, credentials, affiliations, roles, initiatives, projects and articles. Use unique lowercase hyphenated slugs. Publish only approved records. Jobs, internships, leadership, research and volunteering use the same Role structure. Set published to false to omit a record from the site. Source code and files under public are always visible to repository readers. Keep confidential drafts outside the repository.
-- Put approved images or documents under public and use root-relative paths in the profile. The optional pdf, portrait, email, cumulative and deansList fields start empty. Use the approved PDF unchanged. Keep tax training distinct from active service.
-- For a project, use the GitHub repository name as its slug. Add a summary, stack, status, domain, colour, ordered study sections and an authentic screenshot with alt text when available. Verify any demo URL before adding it.
+- Put approved images or documents under public and use root-relative paths in the profile. Edit profile.biography as an ordered list of paragraphs and profile.honours as approved academic distinctions. The optional pdf, portrait, email, cumulative and deansList fields start empty. Use the approved PDF unchanged. Keep tax training distinct from active service.
+- For a project, use the GitHub repository name as its slug. Add a summary, stack, status, domain, colour, full revision SHA, features, objective and flow pairs. The first study section supplies the business problem. Remaining sections render in order. For a 1440-pixel-wide screenshot include image, imageHeight, alt and caption. Concept status labels the workflow as proposed. Verify any demo URL before adding it.
 - Add an Article with an ISO calendar date, reading minutes, topic, summary, trusted MDX source and HTTPS references. MDX executes at build time. Accept only reviewed author content. The first published article enables Insights, topic filtering and links between related articles.
 - Run Prettier on changed source files with `npx prettier --write app components content tests`.
 
@@ -46,9 +50,11 @@ npm run build
 npm run test
 ```
 
-Playwright starts the production build on loopback port 3100. Run the build again after source edits. Linux development uses system Chromium when available. GitHub Actions installs Playwright Chromium. Tests exercise route rendering, links, keyboard focus, the mobile menu, theme persistence, invalid routes, publication filtering, fonts, image decoding, browser errors and overflow at 375, 390, 768, 1024, 1440 and 1920 pixels. Run `CAPTURE=1 npm run test` to refresh the six images. Review them before committing.
+Playwright starts the production build on loopback port 3100. Run the build again after source edits. Linux development uses system Chromium when available. GitHub Actions installs Playwright Chromium. Tests exercise route rendering, links, keyboard focus, the mobile menu, theme persistence, invalid routes, publication filtering, fonts, image decoding, browser errors and overflow at 375, 390, 768, 1024, 1440 and 1920 pixels. Run `CAPTURE=1 npm run test` to refresh all ten images. Review them before committing.
 
 ## Project evidence
+
+Milestone 2 rechecked all four remote main branches. Their heads still match the pinned revisions below. The three PNGs under public match their source images byte for byte. TaxBridge contains only a README, so its illustration describes a possible accounting sequence. No runnable application, stack, test results or deployment could be verified for that project.
 
 | Main branch reviewed | Source evidence and limitations |
 | --- | --- |
