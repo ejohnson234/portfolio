@@ -67,7 +67,7 @@ export default function Home() {
           decisions take shape. At Old Dominion University, I’m pursuing a BSBA
           in Accounting, with graduation expected in {profile.graduation}.
         </p>
-        <p>{profile.semester} · IRS VITA certified</p>
+        <p>IRS VITA certified</p>
         <Link href="/about">More about me ↗</Link>
       </section>
       {visible(initiatives).map((i) => (

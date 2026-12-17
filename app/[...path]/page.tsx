@@ -80,9 +80,7 @@ export default async function Page({ params }: Props) {
       <div className={p ? "intro studyHero" : "intro"}>
         {p && (
           <aside style={{ borderColor: p.color }}>
-            <small>
-              {p.status === "Concept" ? "Proposed scope" : "Core features"}
-            </small>
+            <small>Core features</small>
             <ol>
               {p.features.map((feature, i) => (
                 <li key={feature}>
@@ -133,15 +131,17 @@ export default async function Page({ params }: Props) {
       )}
       {p && <Study project={p} />}
       {key === "about" && (
-        <section>
+        <section className="profile">
           {profile.portrait && (
             <Image
+              sizes="(max-width: 760px) 80vw, 360px"
               src={profile.portrait}
               width={360}
               height={450}
-              alt={profile.name}
+              alt={"Portrait of " + profile.name}
             />
           )}
+          <small>Accounting, Analytics &amp; Advocacy</small>
           <h2>
             Following the <i>numbers</i>
           </h2>
@@ -154,7 +154,7 @@ export default async function Page({ params }: Props) {
       {["resume", "experience"].includes(key) && <Experience />}
       {["resume", "experience", "about"].includes(key) && (
         <>
-          <Skills />
+          <Skills evidence={key === "about"} />
           <Membership />
         </>
       )}
@@ -171,7 +171,11 @@ export default async function Page({ params }: Props) {
             .filter((r) => r.kind === "Volunteering")
             .map((r) => (
               <section key={r.employer}>
+                <small>
+                  Volunteer service · {r.start} {r.end}
+                </small>
                 <h2>{r.employer}</h2>
+                <strong>{r.position}</strong>
                 {r.responsibilities}
               </section>
             ))}
@@ -183,13 +187,42 @@ export default async function Page({ params }: Props) {
               <Link href={"/community/" + x.slug}>Explore {x.name} ↗</Link>
             </section>
           ))}
+          <section>
+            <h2>Future community work</h2>
+            <p>
+              I’m interested in financial education and immigration advocacy,
+              especially how language and cost affect access to reliable tax
+              information.
+            </p>
+          </section>
           <Membership />
         </>
       )}
       {i && (
         <section>
+          <small>Mission · {i.status}</small>
           <h2>Learning where to start</h2>
+          <p>
+            First File aims to help anyone entering the workforce understand the
+            tax obligations that come with a first paycheck. Students,
+            immigrants and workers with limited access to financial education
+            are among the intended readers.
+          </p>
           <p>{i.body}</p>
+          <h3>From a paycheck to a W-2</h3>
+          <p>
+            A proposed guided exercise would follow a fictional worker from a
+            first pay stub to a year-end W-2. Readers could identify gross
+            wages, find federal withholding and explain why take-home pay
+            differs from taxable wages.
+          </p>
+          <h3>Access by design</h3>
+          <p>
+            The plan is to offer free, printable guides with a glossary for
+            readers unfamiliar with US payroll terms. A first step would be to
+            test the language with new workers and revise the examples around
+            their questions.
+          </p>
           <p>
             This initiative is for general education. For individual tax or
             legal advice, consult a qualified professional.

@@ -85,7 +85,14 @@ for (const width of [375, 390, 768, 1024, 1440, 1920])
       if (
         process.env.CAPTURE &&
         ((width === 1440 &&
-          (["", "projects", "about"].includes(path) ||
+          ([
+            "",
+            "projects",
+            "about",
+            "experience",
+            "community",
+            "community/first-file",
+          ].includes(path) ||
             path.startsWith("projects/"))) ||
           (width === 390 && !path))
       ) {
@@ -138,3 +145,47 @@ for (const width of [390, 1440])
     await page.getByRole("link", { name: /Previous/ }).click();
     await expect(page.locator("h1")).toHaveText("ComplaintIQ");
   });
+test("public profile and synthetic tax evidence", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const [path, heading, file] of [
+    ["about", "Education", "academic"],
+    ["experience", "Credentials", "credentials"],
+  ]) {
+    await page.goto("/" + path);
+    await expect(page.locator("main")).not.toContainText(
+      /GPA|Dean’s List|Professional affiliations/,
+    );
+    const section = page
+      .getByRole("heading", { name: heading, exact: true })
+      .locator("..");
+    if (path === "about") {
+      await expect(page.locator(".profile img")).toHaveCount(0);
+      await expect(page.locator(".profile p").first()).toContainText(
+        "balanced ledger",
+      );
+      await expect(section).toContainText("December 2027");
+    } else {
+      await expect(
+        section.locator(".row").filter({ hasText: "QuickBooks" }),
+      ).toContainText("In progress");
+      await expect(
+        section.locator(".row").filter({ hasText: "IRS" }),
+      ).toContainText("Completed");
+    }
+    if (process.env.CAPTURE)
+      await section.screenshot({ path: "docs/" + file + ".png" });
+  }
+  await page.goto("/projects/taxbridge");
+  for (const amount of ["$365,000", "+$95,000", "−$211,600", "$248,400"])
+    await expect(page.locator(".bridge")).toContainText(amount);
+  for (const phrase of [
+    "Synthetic demonstration",
+    "$52,164",
+    "$91,140",
+    "21 worksheets",
+    "85 backend tests",
+    "$6,985,000",
+    "Variance is $0",
+  ])
+    await expect(page.locator(".study")).toContainText(phrase);
+});

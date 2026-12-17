@@ -70,12 +70,14 @@ export function Rows({
   return (
     <section>
       <h2>{title}</h2>
-      {Object.entries(data).map(([k, v]) => (
-        <div className="row" key={k}>
-          <strong>{k}</strong>
-          <div>{v}</div>
-        </div>
-      ))}
+      {Object.entries(data)
+        .filter(([, v]) => v)
+        .map(([k, v]) => (
+          <div className="row" key={k}>
+            <strong>{k}</strong>
+            <div>{v}</div>
+          </div>
+        ))}
     </section>
   );
 }
@@ -88,7 +90,8 @@ export function Education() {
           profile.degree + ". Expected " + profile.graduation + ".",
         "Academic highlights": [
           profile.semester,
-          profile.cumulative,
+          profile.cumulative &&
+            "Cumulative institutional GPA " + profile.cumulative,
           profile.deansList,
           ...profile.honours,
         ]
@@ -98,15 +101,39 @@ export function Education() {
     />
   );
 }
-export function Skills() {
-  return <Rows title="Technical competencies" data={skills} />;
+export function Skills({ evidence = false }: { evidence?: boolean }) {
+  return (
+    <>
+      <Rows title="Technical competencies" data={skills} />
+      {evidence && (
+        <section>
+          <h2>Project evidence</h2>
+          <p>
+            These examples document tools used in independent work. They carry
+            no professional proficiency rating.
+          </p>
+          {visible(projects).map((p) => (
+            <div className="row" key={p.slug}>
+              <Link href={"/projects/" + p.slug}>{p.name} ↗</Link>
+              <div>
+                {p.features.join(" · ")}
+                <br />
+                <small>{p.stack}</small>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+    </>
+  );
 }
 export function Membership() {
+  if (!visible(affiliations).length) return null;
   return (
     <Rows
       title="Professional affiliations"
       data={Object.fromEntries(
-        affiliations.map((a, i) => [["AICPA", "VSCPA", "NABA"][i] || a, a]),
+        visible(affiliations).map((a) => [a.organisation, a.classification]),
       )}
     />
   );
@@ -114,31 +141,45 @@ export function Membership() {
 export function Experience() {
   return (
     <>
-      {visible(roles).map((r) => (
-        <Rows
-          key={r.employer + r.start}
-          title={r.position}
-          data={{
-            [r.employer]: [r.kind, r.location, r.start, r.end].join(" · "),
-            Responsibilities: r.responsibilities,
-            Accomplishments: r.accomplishments,
-            Skills: r.skills,
-          }}
-        />
-      ))}
+      <div className="timeline">
+        {visible(roles).map((r) => (
+          <Rows
+            key={r.employer + r.start}
+            title={r.position}
+            data={{
+              [r.employer]: [r.kind, r.start, r.end]
+                .filter(Boolean)
+                .join(" · "),
+              Responsibilities: r.responsibilities,
+              Accomplishments: r.accomplishments,
+              Skills: r.skills,
+            }}
+          />
+        ))}
+        <section>
+          <h2>Independent projects</h2>
+          {visible(projects).map((p) => (
+            <div key={p.slug} className="row">
+              <Link href={"/projects/" + p.slug}>{p.name} ↗</Link>
+              <div>
+                <small>{p.domain}</small>
+                <p>{p.summary}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      </div>
       <section>
-        <h2>Independent projects</h2>
-        {visible(projects).map((p) => (
-          <div key={p.slug} className="row">
-            <Link href={"/projects/" + p.slug}>{p.name} ↗</Link>
-            <div>{p.summary}</div>
+        <h2>Credentials</h2>
+        {credentials.map((c) => (
+          <div className="row" key={c.name}>
+            <strong className={c.status === "Completed" ? "" : "italic"}>
+              {c.status}
+            </strong>
+            <div>{c.name}</div>
           </div>
         ))}
       </section>
-      <Rows
-        title="Credentials"
-        data={Object.fromEntries(credentials.map((c) => [c.name, c.status]))}
-      />
     </>
   );
 }

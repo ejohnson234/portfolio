@@ -7,7 +7,8 @@
     "start": "next start",
     "test": "playwright test",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate": "node scripts/validate.mts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
